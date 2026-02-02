@@ -49,6 +49,110 @@ LiveReact builds on top of Phoenix LiveView to allow for easy client side state 
 
 see [Installation](/guides/installation.md)
 
+## shadcn/ui Integration
+
+This branch (`shadcn`) includes a full [shadcn/ui](https://ui.shadcn.com/) integration in the example app, with dark mode support and Tailwind CSS v4.
+
+### What's Included
+
+- 9 shadcn/ui components: Button, Card, Label, Input, Badge, Separator, Slider, Tabs, Sonner (toasts)
+- Dark mode with localStorage persistence and system preference detection
+- Theme toggle component using lucide-react icons
+- Tailwind CSS v4 with oklch color system and CSS custom properties
+- TypeScript support throughout
+
+### Adding shadcn/ui to Your LiveReact Project
+
+After completing the standard [Installation](/guides/installation.md), follow these steps:
+
+1. **Initialize shadcn/ui** in your `assets/` directory:
+
+```bash
+cd assets
+npx shadcn@latest init
+```
+
+Select `new-york` style, `neutral` base color, and enable CSS variables. Set `rsc: false` since Phoenix LiveView doesn't use React Server Components.
+
+2. **Configure path aliases** in `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+```
+
+And in `vite.config.js`:
+
+```javascript
+import path from "path";
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "."),
+    },
+  },
+  // ... rest of config
+});
+```
+
+3. **Install shadcn/ui dependencies**:
+
+```bash
+cd assets
+
+# Core dependencies
+npm install class-variance-authority clsx tailwind-merge lucide-react
+
+# Animation support
+npm install tailwind-animate tw-animate-css
+
+# Add components as needed
+npx shadcn@latest add button card input label
+```
+
+4. **Create the utility function** at `assets/lib/utils.ts`:
+
+```typescript
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+```
+
+5. **Set up dark mode** by adding a script to `root.html.heex` before the body renders:
+
+```html
+<script>
+  (function () {
+    var theme = localStorage.getItem("theme");
+    if (theme === "dark" || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
+  })();
+</script>
+```
+
+6. **Add CSS variables** to your `assets/css/app.css` for light and dark themes. See the example app's `app.css` for the full set of oklch color tokens used by shadcn/ui components.
+
+### Running the Example App
+
+```bash
+cd live_react_examples
+mix setup
+mix phx.server
+```
+
+Visit `http://localhost:4000` to see the shadcn/ui components in action with dark mode toggle.
+
 ## Roadmap 🎯
 
 - [ ] `useLiveForm` - an utility to efforlessly use Ecto changesets & server-side validation, similar to HEEX
