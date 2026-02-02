@@ -1,6 +1,5 @@
 import { DualRangeSlider } from "./ui/dual-range-slider";
-import { Label } from "./ui/label";
-import * as React from "react";
+import { Label } from "@/components/ui/label";
 import { useState } from "react";
 
 function formatMilliseconds(ms: number): string {

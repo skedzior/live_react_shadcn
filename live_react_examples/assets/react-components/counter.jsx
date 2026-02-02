@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export function Counter({ count }) {
   const [amount, setAmount] = useState(1);
@@ -6,32 +9,34 @@ export function Counter({ count }) {
   return (
     <div className="flex flex-col justify-center items-center gap-4">
       <div className="flex flex-row items-center justify-center gap-10">
-        <button
-          className="px-4 py-2 rounded bg-red-500 text-white cursor-pointer"
+        <Button
+          variant="destructive"
           phx-click="set_count"
           value={count - amount}
         >
           -{amount}
-        </button>
-        <span className="text-xl">{count}</span>
-        <button
-          className="px-4 py-2 rounded bg-green-500 text-white cursor-pointer"
+        </Button>
+        <span className="text-xl font-semibold">{count}</span>
+        <Button
+          variant="default"
+          className="bg-green-600 hover:bg-green-700"
           phx-click="set_count"
           value={count + amount}
         >
           +{amount}
-        </button>
+        </Button>
       </div>
-      <label>
-        Amount:
-        <input
+      <div className="flex items-center gap-2">
+        <Label htmlFor="amount">Amount:</Label>
+        <Input
+          id="amount"
           onChange={(e) => setAmount(parseInt(e.target.value, 10))}
           type="number"
-          className="rounded"
+          className="w-24"
           value={amount}
           min="1"
         />
-      </label>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
 
 export function LogList({ pushEvent, handleEvent }) {
   const [items, setItems] = useState([]);
@@ -22,40 +25,30 @@ export function LogList({ pushEvent, handleEvent }) {
 
   return (
     <div className="flex flex-col space-y-3">
-      <label className="space-x-2">
+      <label className="flex items-center space-x-2">
         <input
           type="checkbox"
           checked={showItems}
-          onChange={(e) => {
-            setShowItems(!showItems);
-          }}
+          className="rounded border-input"
+          onChange={() => setShowItems(!showItems)}
         />
-        <span>show list</span>
+        <span className="text-sm font-medium">show list</span>
       </label>
 
       <div className="flex space-x-2">
-        <form className="space-x-2">
-          <input
-            type="test"
+        <form className="flex space-x-2" onSubmit={addItem}>
+          <Input
+            type="text"
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            className="border rounded px-2 py-1"
+            placeholder="Enter item..."
+            className="w-48"
           />
-          <button
-            type="submit"
-            className="bg-black rounded text-white px-2 py-1 font-bold cursor-pointer"
-            onClick={addItem}
-          >
-            Add item
-          </button>
+          <Button type="submit">Add item</Button>
         </form>
-        <button
-          type="submit"
-          className="bg-black rounded text-white px-2 py-1 font-bold cursor-pointer"
-          onClick={resetItems}
-        >
+        <Button variant="outline" onClick={resetItems}>
           Reset items
-        </button>
+        </Button>
       </div>
 
       <div className="relative flex flex-col min-h-[400px] overflow-hidden">
@@ -70,9 +63,11 @@ export function LogList({ pushEvent, handleEvent }) {
                 transition={{ type: "spring", stiffness: 350, damping: 40 }}
                 layout
               >
-                <div className="min-h-fit transform transition-all duration-200 ease-in-out py-2 border-t border-[#eee]">
-                  {item.id}: {item.body}
+                <div className="min-h-fit py-2">
+                  <span className="text-muted-foreground">{item.id}:</span>{" "}
+                  {item.body}
                 </div>
+                <Separator />
               </motion.div>
             ))}
           </AnimatePresence>

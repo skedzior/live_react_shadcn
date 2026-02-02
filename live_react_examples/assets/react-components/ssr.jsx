@@ -1,5 +1,9 @@
-import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
 
 export function SSR({ text }) {
-  return <div className="p-4 rounded-xl bg-card shadow">{text}</div>;
+  return (
+    <Card>
+      <CardContent className="p-4">{text}</CardContent>
+    </Card>
+  );
 }
