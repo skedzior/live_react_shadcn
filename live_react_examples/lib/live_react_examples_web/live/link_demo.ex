@@ -3,7 +3,7 @@ defmodule LiveReactExamplesWeb.LiveLinkDemo do
 
   def render(assigns) do
     ~H"""
-    <div class="min-h-screen bg-gray-100">
+    <div>
       <.react
         name="LinkExample"
         currentPath={@current_path}
@@ -12,11 +12,11 @@ defmodule LiveReactExamplesWeb.LiveLinkDemo do
       />
 
       <div class="max-w-4xl mx-auto px-6 pb-8">
-        <div class="bg-white p-6 rounded-lg shadow-md border">
-          <h2 class="text-xl font-semibold text-gray-800 mb-4">
+        <div class="bg-card p-6 rounded-lg shadow-md border border-border">
+          <h2 class="text-xl font-semibold text-foreground mb-4">
             LiveView State Information
           </h2>
-          <div class="space-y-2">
+          <div class="space-y-2 text-foreground">
             <p><strong>Current Path:</strong> <%= @current_path %></p>
             <p><strong>Current Tab:</strong> <%= @current_tab %></p>
             <p><strong>URL Params:</strong> <%= inspect(@params) %></p>
@@ -26,16 +26,16 @@ defmodule LiveReactExamplesWeb.LiveLinkDemo do
           </div>
 
           <%= if @params["replaced"] do %>
-            <div class="mt-4 p-3 bg-yellow-100 border border-yellow-300 rounded">
-              <p class="text-yellow-800">
+            <div class="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded">
+              <p class="text-yellow-500">
                 🔄 This page was reached via history replace - check your browser's back button!
               </p>
             </div>
           <% end %>
 
           <%= if @params["reset"] do %>
-            <div class="mt-4 p-3 bg-green-100 border border-green-300 rounded">
-              <p class="text-green-800">
+            <div class="mt-4 p-3 bg-green-500/10 border border-green-500/30 rounded">
+              <p class="text-green-500">
                 ✅ This demonstrates patch navigation - same process, different params!
               </p>
             </div>
